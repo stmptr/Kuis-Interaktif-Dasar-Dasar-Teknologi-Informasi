@@ -5,7 +5,7 @@ import streamlit as st
 st.set_page_config(page_title="Kuis Dasar-Dasar TI", page_icon="💻")
 
 # ---------------------------------------------------------------
-# BANK SOAL (tambah/ubah sesuka lu, formatnya sama)
+# BANK SOAL (tambah atau ubah sesuai kebutuhan, formatnya sama)
 # ---------------------------------------------------------------
 SOAL = [
     {
@@ -103,9 +103,9 @@ st.title("💻 Kuis Dasar-Dasar Teknologi Informasi")
 # HALAMAN AWAL
 # ---------------------------------------------------------------
 if st.session_state.status == "awal":
-    st.write("Uji pemahaman lu tentang dasar-dasar TI lewat soal pilihan ganda. "
+    st.write("Uji pemahaman Anda tentang dasar-dasar TI lewat soal pilihan ganda. "
              "Setiap jawaban benar bernilai 10 poin.")
-    nama = st.text_input("Nama", key="nama", placeholder="Masukkan nama lu")
+    nama = st.text_input("Nama", key="nama", placeholder="Masukkan nama Anda")
     jumlah = st.slider("Jumlah soal", 3, len(SOAL), len(SOAL))
     if st.button("Mulai Kuis", type="primary"):
         mulai_kuis(jumlah)
@@ -179,7 +179,7 @@ elif st.session_state.status == "hasil":
         st.balloons()
         st.success("Sempurna! 🎉")
     elif nilai >= 70:
-        st.success("Bagus, pemahaman lu sudah baik.")
+        st.success("Bagus, pemahaman Anda sudah baik.")
     elif nilai >= 50:
         st.warning("Lumayan, masih perlu dipelajari lagi.")
     else:
@@ -189,7 +189,7 @@ elif st.session_state.status == "hasil":
         for n, r in enumerate(st.session_state.riwayat, start=1):
             ikon = "✅" if r["ok"] else "❌"
             st.markdown(f"**{n}. {r['q']}** {ikon}")
-            st.write(f"Jawaban lu: {r['jawabanmu']}")
+            st.write(f"Jawaban Anda: {r['jawabanmu']}")
             if not r["ok"]:
                 st.write(f"Jawaban benar: {r['benar']}")
 
